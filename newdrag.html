@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bi-Directional Drag & Drop</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        display: flex;
+        height: 100vh;
+    }
+
+    .container {
+        display: flex;
+        width: 100%;
+    }
+
+    /* LEFT PANEL */
+    .left, .block {
+        padding: 20px;
+        min-height: 100%;
+    }
+
+    .left {
+        width: 25%;
+        background: #2c3e50;
+        color: white;
+    }
+
+    /* RIGHT SIDE */
+    .right {
+        width: 75%;
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        background: #ecf0f1;
+    }
+
+    .block {
+        flex: 1;
+        border: 2px dashed #aaa;
+        background: white;
+        border-radius: 10px;
+    }
+
+    .block h3 {
+        text-align: center;
+    }
+
+    /* ITEMS */
+    .item {
+        padding: 10px;
+        margin: 10px 0;
+        background: #3498db;
+        color: white;
+        border-radius: 5px;
+        cursor: grab;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="left dropzone">
+        <h3>Menu</h3>
+        <div class="item" draggable="true">Item 1</div>
+        <div class="item" draggable="true">Item 2</div>
+        <div class="item" draggable="true">Item 3</div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <div class="block dropzone">
+            <h3>Block 1</h3>
+        </div>
+
+        <div class="block dropzone">
+            <h3>Block 2</h3>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let dragged = null;
+
+    document.addEventListener("dragstart", function (e) {
+        if (e.target.classList.contains("item")) {
+            dragged = e.target;
+        }
+    });
+
+    document.querySelectorAll(".dropzone").forEach(zone => {
+
+        zone.addEventListener("dragover", function (e) {
+            e.preventDefault();
+        });
+
+        zone.addEventListener("drop", function (e) {
+            e.preventDefault();
+
+            if (dragged) {
+                this.appendChild(dragged); // MOVE (not copy)
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

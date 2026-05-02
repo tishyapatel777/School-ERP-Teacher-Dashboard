@@ -1,0 +1,52 @@
+/* 1. Container setup */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    /* For Firefox: set width to thin and hide initially */
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    transition: scrollbar-color 0.3s ease;
+}
+
+
+/* 2. Show scrollbar on hover for Firefox */
+
+.table-responsive:hover {
+    scrollbar-color: #ddd transparent;
+}
+
+
+/* 3. WebKit Browsers (Chrome, Safari, Edge) */
+
+.table-responsive::-webkit-scrollbar {
+    height: 6px;
+    /* Makes the horizontal scrollbar thin */
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: transparent;
+    /* Track stays invisible */
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    /* Thumb invisible by default */
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+
+
+/* 4. Show thumb on hover for WebKit */
+
+.table-responsive:hover::-webkit-scrollbar-thumb {
+    background-color: #bbb;
+    /* Subtle grey on hover */
+}
+
+
+/* Optional: Darker thumb when dragging */
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background-color: #888;
+}
